@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alex Morgan's student portfolio and web development projects.">
+  <title>Alex Morgan | Student Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --ink: #202522;
+      --muted: #68716b;
+      --soft: #f5f6f3;
+      --line: #e3e7e2;
+      --blue: #3157c8;
+      --blue-light: #eef2ff;
+      --orange: #c66b48;
+      --sans: "Inter", Arial, sans-serif;
+      --serif: "Source Serif 4", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--white); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin: auto; }
+    .header {
+      min-height: 78px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line); background: var(--white);
+    }
+    .logo { font: 800 22px var(--sans); letter-spacing: -1.5px; }
+    .logo span { color: var(--blue); }
+    nav { display: flex; align-items: center; gap: 30px; }
+    nav a { font-size: 12px; color: var(--muted); transition: color .2s; }
+    nav a:hover { color: var(--blue); }
+    .nav-button { border: 1px solid var(--line); padding: 10px 15px; color: var(--ink); }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr .85fr; align-items: center;
+      gap: 65px; padding-top: 95px; padding-bottom: 105px;
+    }
+    .overline { color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    h1, h2, h3 { margin-top: 0; }
+    h1 {
+      margin-bottom: 20px; font: 600 clamp(46px, 6vw, 72px)/1.08 var(--serif);
+      letter-spacing: -2.5px;
+    }
+    h1 span { color: var(--blue); }
+    .hero-copy > p:not(.overline) { max-width: 490px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .button {
+      display: inline-block; padding: 13px 18px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--blue); transition: background .2s, color .2s;
+    }
+    .button.primary { background: var(--blue); color: white; }
+    .button.primary:hover { background: #2444a6; }
+    .button.secondary:hover { background: var(--blue-light); }
+    .portrait {
+      min-height: 380px; background: var(--soft); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .portrait-mark {
+      width: 180px; height: 180px; border: 1px solid #b9c7f4; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue); font: 600 86px var(--serif);
+      background: white;
+    }
+    .portrait-caption {
+      position: absolute; bottom: 18px; left: 20px; color: var(--muted);
+      font-size: 9px; letter-spacing: 1.3px; text-transform: uppercase;
+    }
+    .intro-strip { background: var(--blue-light); padding: 30px 0; }
+    .intro-strip p { margin: 0; color: #344b91; font: 500 19px/1.6 var(--serif); text-align: center; }
+    .section { padding: 88px 0; }
+    .section-title { margin-bottom: 38px; }
+    .section-title h2 { margin: 10px 0 0; font: 600 clamp(32px, 4vw, 44px) var(--serif); letter-spacing: -1px; }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 75px; }
+    .about-text p { color: var(--muted); font-size: 13px; line-height: 1.95; }
+    .about-text .lead { color: var(--ink); font: 500 21px/1.6 var(--serif); }
+    .details { border-top: 1px solid var(--line); }
+    .detail-row { display: flex; justify-content: space-between; gap: 15px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .detail-row span { color: var(--muted); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+    .detail-row strong { font-size: 11px; text-align: right; }
+    .skills { background: var(--soft); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .skill-card { padding: 25px; background: white; border: 1px solid var(--line); min-height: 205px; transition: border-color .2s, transform .2s; }
+    .skill-card:hover { border-color: #9caff0; transform: translateY(-3px); }
+    .skill-card .number { color: var(--blue); font: 600 11px var(--sans); }
+    .skill-card h3 { margin: 24px 0 9px; font: 600 19px var(--serif); }
+    .skill-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+    .tags span { padding: 6px 8px; background: var(--blue-light); color: #344b91; font-size: 9px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .project { border: 1px solid var(--line); background: white; transition: box-shadow .2s; }
+    .project:hover { box-shadow: 0 9px 24px rgba(30,45,35,.07); }
+    .project-visual {
+      height: 175px; display: flex; align-items: center; justify-content: center;
+      background: #f0f2ed; color: var(--blue); font: 600 42px var(--serif);
+      border-bottom: 1px solid var(--line);
+    }
+    .project:nth-child(2) .project-visual { background: #f0edff; color: #6551b5; }
+    .project:nth-child(3) .project-visual { background: #eaf3fa; color: #426d91; }
+    .project:nth-child(4) .project-visual { background: #f5efff; color: #7650a5; }
+    .project-content { padding: 20px 22px 23px; }
+    .project-content small { color: var(--blue); font-size: 9px; letter-spacing: 1px; }
+    .project-content h3 { margin: 8px 0; font: 600 20px var(--serif); }
+    .project-content p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .contact { background: var(--blue-light); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .contact h2 { margin: 10px 0 15px; font: 600 clamp(36px, 5vw, 54px)/1.1 var(--serif); }
+    .contact p { max-width: 430px; color: #59678f; font-size: 12px; line-height: 1.9; }
+    .contact-details { background: white; padding: 25px; border: 1px solid #dce5dd; }
+    .contact-details div { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .contact-details div:last-child { border: 0; }
+    .contact-details small { display: block; color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: 1px; }
+    .contact-details strong { font-size: 12px; }
+    footer { padding: 25px 0; color: var(--muted); font-size: 10px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 35px; padding: 65px 0; }
+      .portrait { min-height: 300px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .wrap { width: calc(100% - 34px); }
+      .header { min-height: 68px; }
+      nav { gap: 13px; }
+      nav a { font-size: 10px; }
+      nav a:nth-child(2) { display: none; }
+      .nav-button { padding: 8px 10px; }
+      .hero { padding: 55px 0 65px; }
+      h1 { font-size: 47px; letter-spacing: -1.5px; }
+      .portrait { min-height: 250px; }
+      .portrait-mark { width: 140px; height: 140px; font-size: 66px; }
+      .section { padding: 68px 0; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .detail-row { flex-direction: column; gap: 6px; }
+      .detail-row strong { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap header" id="home">
+    <a class="logo" href="#home">alex<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+      <a class="nav-button" href="#contact">Get in touch</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <p class="overline">Student · Learner · Developer</p>
+        <h1>Building a little<br>more <span>every day.</span></h1>
+        <p>Hello! I'm Alex, a student interested in technology and web development. I enjoy learning how websites work and turning simple ideas into useful projects.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">See my projects</a>
+          <a class="button secondary" href="#about">More about me</a>
+        </div>
+      </div>
+      <div class="portrait" aria-label="Simple monogram illustration">
+        <div class="portrait-mark">A</div>
+        <span class="portrait-caption">A curious mind, learning by doing</span>
+      </div>
+    </section>
+
+    <section class="intro-strip">
+      <div class="wrap"><p>“The best way to learn is to stay curious and keep making things.”</p></div>
+    </section>
+
+    <section class="wrap section" id="about">
+      <div class="section-title"><p class="overline">01 / About</p><h2>A bit about me</h2></div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="lead">I’m at the beginning of my development journey, building strong foundations one concept and one project at a time.</p>
+          <p>I’m learning programming, web technologies and the basics of working with data. I like practical challenges because they help me understand how different parts of technology fit together.</p>
+          <p>Outside coursework, I enjoy exploring new tools, improving my work and sharing ideas with other learners.</p>
+        </div>
+        <div class="details">
+          <div class="detail-row"><span>Education</span><strong>Undergraduate Student</strong></div>
+          <div class="detail-row"><span>Focus</span><strong>Web Development</strong></div>
+          <div class="detail-row"><span>Learning</span><strong>Programming & UI</strong></div>
+          <div class="detail-row"><span>Approach</span><strong>Learn by building</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills section" id="skills">
+      <div class="wrap">
+        <div class="section-title"><p class="overline">02 / Skills</p><h2>What I'm learning</h2></div>
+        <div class="skills-grid">
+          <article class="skill-card"><span class="number">01</span><h3>Programming</h3><p>Practising logical thinking, basic algorithms and writing clear code.</p><div class="tags"><span>Python</span><span>C</span><span>SQL</span></div></article>
+          <article class="skill-card"><span class="number">02</span><h3>Web basics</h3><p>Creating page structures and styling layouts for different screen sizes.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+          <article class="skill-card"><span class="number">03</span><h3>Tools</h3><p>Learning to organise projects and work comfortably with developer tools.</p><div class="tags"><span>VS Code</span><span>Git</span><span>GitHub</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects">
+      <div class="section-title"><p class="overline">03 / Projects</p><h2>Practice in progress</h2></div>
+      <div class="projects-grid">
+        <article class="project"><div class="project-visual">01</div><div class="project-content"><small>HTML · CSS</small><h3>Personal Website</h3><p>A simple website to introduce myself and practise page layouts.</p></div></article>
+        <article class="project"><div class="project-visual">02</div><div class="project-content"><small>JAVASCRIPT</small><h3>Quiz Application</h3><p>A basic quiz idea with questions, answer choices and a score.</p></div></article>
+        <article class="project"><div class="project-visual">03</div><div class="project-content"><small>DESIGN PRACTICE</small><h3>Book Catalogue</h3><p>A clean catalogue layout for displaying books and short descriptions.</p></div></article>
+        <article class="project"><div class="project-visual">04</div><div class="project-content"><small>PYTHON</small><h3>Daily Expense List</h3><p>A beginner project for recording and calculating everyday expenses.</p></div></article>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="wrap contact-grid">
+        <div><p class="overline">04 / Contact</p><h2>Let's connect.</h2><p>Have a suggestion, an interesting idea or want to work on something together? Feel free to reach out.</p><a class="button primary" href="mailto:hello@example.com">Email me</a></div>
+        <div class="contact-details">
+          <div><small>Name</small><strong>Alex Morgan</strong></div>
+          <div><small>Email</small><strong>hello@example.com</strong></div>
+          <div><small>Role</small><strong>Student Developer</strong></div>
+          <div><small>Interests</small><strong>Web · Learning · Technology</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© 2026 Alex Morgan</span><a href="#home">Back to top ↑</a></div></footer>
+</body>
+</html>
